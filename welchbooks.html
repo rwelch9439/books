@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robert's Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1C1B19;
+    --paper: #F2EBDD;
+    --paper-card: #FBF7EE;
+    --leather: #8B6F4E;
+    --cloth-red: #A33A2E;
+    --library-green: #5C6B57;
+    --rule: rgba(28,27,25,0.16);
+    --rule-soft: rgba(28,27,25,0.09);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  body {
+    background-image: repeating-linear-gradient(0deg, rgba(28,27,25,0.018) 0px, rgba(28,27,25,0.018) 1px, transparent 1px, transparent 3px);
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  /* ---- Header ---- */
+  header {
+    padding: 64px 24px 40px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--leather);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(38px, 6.5vw, 64px);
+    line-height: 1;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cloth-red);
+  }
+
+  .sub {
+    font-size: 15.5px;
+    color: rgba(28,27,25,0.62);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .count-line {
+    margin-top: 20px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--leather);
+    font-weight: 600;
+  }
+
+  /* ---- Genre index / nav ---- */
+  nav.index {
+    margin: 36px auto 0;
+    max-width: 760px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 0;
+  }
+  nav.index a {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  nav.index a:not(:last-child)::after {
+    content: "\2022";
+    margin-left: 12px;
+    color: var(--rule);
+  }
+  nav.index a:hover {
+    color: var(--cloth-red);
+  }
+
+  /* ---- Genre section ---- */
+  section.shelf {
+    margin-top: 72px;
+    scroll-margin-top: 24px;
+  }
+
+  .shelf-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .shelf-label .tab {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(24px, 3.2vw, 32px);
+    letter-spacing: -0.01em;
+  }
+
+  .shelf-label .tally {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12px;
+    color: var(--leather);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transform: translateY(-1px);
+  }
+
+  .shelf-rule {
+    height: 2px;
+    background: var(--ink);
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  .shelf-rule-thin {
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.3;
+    margin-bottom: 30px;
+  }
+
+  /* ---- Catalog entries ---- */
+  .entries {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .entry:last-child {
+    border-bottom: none;
+  }
+
+  .entry-num {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12px;
+    color: var(--leather);
+    opacity: 0.75;
+    padding-top: 3px;
+  }
+
+  .entry-main {
+    min-width: 0;
+  }
+
+  .entry-headline {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 9px;
+    margin-bottom: 3px;
+  }
+
+  .entry-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .entry-series-tag {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--paper-card);
+    background: var(--cloth-red);
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    transform: translateY(-1px);
+  }
+
+  .entry-meta {
+    font-size: 13px;
+    color: var(--leather);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .entry-meta .sep {
+    color: var(--rule);
+    margin: 0 7px;
+    font-weight: 400;
+  }
+
+  .entry-year {
+    font-family: 'Source Code Pro', monospace;
+    font-weight: 600;
+    color: rgba(28,27,25,0.55);
+  }
+
+  .entry-blurb {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: rgba(28,27,25,0.8);
+    margin: 0;
+    max-width: 640px;
+  }
+
+  /* back to top */
+  .top-link {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 100px;
+    box-shadow: 0 8px 20px rgba(28,27,25,0.3);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+  .top-link.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  footer {
+    text-align: center;
+    padding: 60px 24px 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11.5px;
+    color: rgba(28,27,25,0.45);
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 560px) {
+    header { padding: 48px 18px 28px; }
+    section.shelf { margin-top: 56px; }
+    .entry { grid-template-columns: 24px 1fr; gap: 2px 10px; }
+    .entry-title { font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">A Reading Inventory</div>
+    <h1>Robert&rsquo;s <em>Catalog</em></h1>
+    <p class="sub">Every title, author, and year on file &mdash; sorted the way a library catalog would sort them, not the way a download folder did.</p>
+    <div class="count-line" id="total-count">Loading the index&hellip;</div>
+    <nav class="index" id="index-nav"></nav>
+  </header>
+
+  <main id="shelves"></main>
+
+  <footer>No covers, no fetches, no fuss &middot; just the record</footer>
+</div>
+
+<a href="#top" class="top-link" id="topLink">Back to top</a>
+<div id="top"></div>
+
+<script id="book-data" type="application/json">
+{"shelves": [{"genre": "Literary Fiction", "books": [{"title": "A Far-Flung Life", "author": "M.L. Stedman", "blurb": "A 1958 truck accident on a million-acre Australian sheep station sets off decades of guarded secrets and quiet reckoning.", "year": 2026}, {"title": "Absolution", "author": "Alice McDermott", "blurb": "American wives in 1963 Saigon navigate complicity, charity, and the limits of good intentions on the edge of war.", "year": 2023}, {"title": "Again and Again", "author": "Jonathan Evison", "blurb": "A 106-year-old man recounts the loves of his many past lives to a young hospice aide.", "year": 2023}, {"title": "All the Colors of the Dark", "author": "Chris Whitaker", "blurb": "A one-eyed boy and a kidnapped girl chase a killer across decades of small-town Missouri secrets.", "year": 2024}, {"title": "And So I Roar", "author": "Abi Dar\u00e9", "blurb": "A Nigerian girl's escape from servitude collides with a village reckoning over a generation of silenced women.", "year": 2024}, {"title": "Black Woods, Blue Sky", "author": "Eowyn Ivey", "blurb": "A single mother and her daughter find both danger and a fragile kind of home with a reclusive Alaskan trapper.", "year": 2025}, {"title": "Blue Sisters", "author": "Coco Mellors", "blurb": "Three surviving sisters return to their childhood apartment and the grief, addiction, and love they've each been avoiding.", "year": 2024}, {"title": "Circe", "author": "Madeline Miller", "blurb": "The witch of Greek myth gets her own voice, transforming from exiled outcast into a power fully her own.", "year": 2018}, {"title": "Consider Yourself Kissed", "author": "Jessica Stanley", "blurb": "A decade in the life of a woman balancing ambition, motherhood, and a marriage that keeps demanding more of her than him.", "year": 2025}, {"title": "Creation Lake", "author": "Rachel Kushner", "blurb": "An American spy infiltrates a French eco-anarchist commune and starts to lose track of which side she's really on.", "year": 2024}, {"title": "Crux", "author": "Gabriel Tallent", "blurb": "A young woman's survivalist upbringing in the California wilderness is tested when the world she was trained for finally arrives.", "year": 2026}, {"title": "Daikon", "author": "Samuel Hawley", "blurb": "Two Japanese sisters' fates split violently apart on opposite sides of the atomic bombing of Nagasaki.", "year": 2025}, {"title": "Deep Cuts", "author": "Holly Brickley", "blurb": "A frustrated songwriter's musical partnership with a magnetic, mercurial musician blurs the line between collaboration and obsession.", "year": 2025}, {"title": "Demon Copperhead", "author": "Barbara Kingsolver", "blurb": "A Dickensian retelling set in Appalachia follows an orphaned boy through foster care, addiction, and a region the country forgot.", "year": 2022}, {"title": "Elmet", "author": "Fiona Mozley", "blurb": "A father builds a home for his children outside the law in the Yorkshire woods, until the land's true owners come calling.", "year": 2017}, {"title": "Evil Eye", "author": "Etaf Rum", "blurb": "A Palestinian-American woman's crumbling marriage and career force her to confront the inherited trauma she's spent her life outrunning.", "year": 2023}, {"title": "Fire Exit", "author": "Morgan Talty", "blurb": "A man watching his daughter grow up on a Maine reservation he can't enter wrestles with identity, blood, and what he's owed to tell her.", "year": 2024}, {"title": "Five", "author": "Ilona Bannister", "blurb": "Two London mothers, one wealthy and one not, form an unlikely friendship across the brutal first five years of motherhood.", "year": 2026}, {"title": "Fulfillment", "author": "Lee Cole", "blurb": "A college dropout returns home to Kentucky and falls for his brother's ex, unraveling old loyalties and class fault lines.", "year": 2025}, {"title": "Great Circle", "author": "Maggie Shipstead", "blurb": "A pioneering female aviator's disappearance over Antarctica echoes a century later in the actress hired to play her.", "year": 2021}, {"title": "Happiness Falls", "author": "Angie Kim", "blurb": "When her nonverbal autistic son returns from a walk without his missing father, a family must solve a mystery he may be the only witness to.", "year": 2023}, {"title": "Homebound", "author": "Portia Elan", "blurb": "A woman's return to her childhood home unearths the family secrets she left the country to escape.", "year": 2026}, {"title": "Isola", "author": "Allegra Goodman", "blurb": "Inspired by a true story, a noblewoman marooned on a remote Canadian island in the 1500s fights to survive abandonment and betrayal.", "year": 2025}, {"title": "John of John", "author": "Douglas Stuart", "blurb": "A tender, hard-edged story of working-class queer life and love in Stuart's signature Glasgow milieu.", "year": 2026}, {"title": "Last Night in Brooklyn", "author": "Xochitl Gonzalez", "blurb": "A young artist's family history in gentrifying Brooklyn collides with the high-stakes art world she's trying to break into.", "year": 2026}, {"title": "Lazarus Man", "author": "Richard Price", "blurb": "A Harlem building collapse reshapes the lives of everyone connected to it, in Price's signature street-level New York chorus.", "year": 2024}, {"title": "Like Family", "author": "Erin O. White", "blurb": "A woman's complicated bond with the family she nannied for resurfaces years later, forcing a reckoning with who really raised her.", "year": 2025}, {"title": "Like Mother, Like Mother", "author": "Susan Rieger", "blurb": "Three generations of women in one family wrestle with ambition and absence, each repeating what they swore they'd never repeat.", "year": 2024}, {"title": "Malas", "author": "Marcela Fuentes", "blurb": "A curse passed between Mexican-American women across generations in a Texas border town finally meets its reckoning.", "year": 2024}, {"title": "Margo's Got Money Troubles", "author": "Rufi Thorpe", "blurb": "A broke young single mother turns to OnlyFans, with her estranged wrestler father showing up to help in the most chaotic way possible.", "year": 2024}, {"title": "Middletide", "author": "Sarah Crouch", "blurb": "A lonely oyster farmer's quiet Pacific Northwest life unravels after a woman's body washes up near his property.", "year": 2024}, {"title": "Mothers and Sons", "author": "Adam Haslett", "blurb": "An immigration lawyer's present-day cases reopen the old wound of his own estrangement from his mother.", "year": 2025}, {"title": "My Dear You", "author": "Rachel Khong", "blurb": "A collection of stories tracing love, loss, and the strange intimacies of contemporary life.", "year": 2026}, {"title": "Navola", "author": "Paolo Bacigalupi", "blurb": "A merchant prince's son in a Renaissance-flavored city-state is groomed for power he isn't sure he wants, amid betrayal and ancient magic.", "year": 2024}, {"title": "Our Missing Hearts", "author": "Celeste Ng", "blurb": "In a near-future America that polices dissent, a boy searches for the activist mother the state erased.", "year": 2022}, {"title": "Rental House", "author": "Weike Wang", "blurb": "A married couple's two very different families collide during dueling vacation visits, exposing the cultural fault lines in their marriage.", "year": 2024}, {"title": "Signal Fires", "author": "Dani Shapiro", "blurb": "A single tragic night on a suburban street reverberates through one family and the new one that moves in decades later.", "year": 2022}, {"title": "Sleep", "author": "Honor Jones", "blurb": "A woman confronts a buried memory from her childhood that threatens to upend the life and marriage she's built since.", "year": 2025}, {"title": "So Far Gone", "author": "Jess Walter", "blurb": "An estranged grandfather is pulled back into his fractured family when his grandchildren are caught up in a dangerous conspiracy theory.", "year": 2024}, {"title": "Swift River", "author": "Essie Chambers", "blurb": "The only Black girl in her vanished-mill Massachusetts town, a teenager searches for her missing father's lost relatives.", "year": 2023}, {"title": "Tell Me Everything", "author": "Elizabeth Strout", "blurb": "Lucy Barton, Bob Burgess, and Olive Kitteridge's worlds finally converge in a small Maine town built on shared griefs.", "year": 2024}, {"title": "The Antidote", "author": "Karen Russell", "blurb": "In Dust Bowl Nebraska, a woman who can literally store other people's memories confronts a town's drought, debt, and denial.", "year": 2025}, {"title": "The Bee Sting", "author": "Paul Murray", "blurb": "An Irish family's car dealership collapses alongside their marriage, secrets, and every illusion they'd built to survive.", "year": 2023}, {"title": "The Berry Pickers", "author": "Amanda Peters", "blurb": "A Mi'kmaq girl vanishes from a Maine blueberry field in 1962, and two families spend decades carrying the loss in very different ways.", "year": 2023}, {"title": "The City and Its Uncertain Walls", "author": "Haruki Murakami", "blurb": "A man searches for the walled city and the lost love who first led him there, in Murakami's dreamlike register.", "year": 2024}, {"title": "The Compound", "author": "Aisling Rawle", "blurb": "Contestants on a survival-dating reality show trade morality for comfort as the rules turn ever more brutal.", "year": 2024}, {"title": "The Dream Hotel", "author": "Laila Lalami", "blurb": "A woman is detained by a predictive-policing algorithm based on her dreams, in a chilling near-future surveillance state.", "year": 2025}, {"title": "The Eleventh Hour", "author": "Salman Rushdie", "blurb": "Five novellas roam from fading Bombay grandeur to literary New York, each circling mortality and reinvention.", "year": 2025}, {"title": "The Emperor of Gladness", "author": "Ocean Vuong", "blurb": "A young man's unlikely friendship with an elderly woman with dementia becomes a lifeline for them both in a dying Connecticut town.", "year": 2025}, {"title": "The Everlasting", "author": "Alix E. Harrow", "blurb": "Four women across two thousand years of Roman history are linked by the same immortal force of love and rebellion.", "year": 2025}, {"title": "The Family Man", "author": "James Lasdun", "blurb": "A man's quiet life is destabilized when a forgotten cousin from his past resurfaces with explosive accusations.", "year": 2025}, {"title": "The Future", "author": "Naomi Alderman", "blurb": "As civilization edges toward collapse, the heirs of three tech billionaires plot to bring their parents' empires down.", "year": 2023}, {"title": "The God of the Woods", "author": "Liz Moore", "blurb": "A teenage girl's disappearance from a Adirondack summer camp echoes an earlier, unsolved family tragedy decades prior.", "year": 2024}, {"title": "The Heart in Winter", "author": "Kevin Barry", "blurb": "An opium-addled Irish poet and a mail-order bride flee across the lawless 1890s Montana frontier.", "year": 2024}, {"title": "The Heaven & Earth Grocery Store", "author": "James McBride", "blurb": "A 1972 skeleton found in a Pennsylvania well unravels a decades-old story of an immigrant Jewish and Black community's hidden bonds.", "year": 2023}, {"title": "The Lion Women of Tehran", "author": "Marjan Kamali", "blurb": "A friendship forged in 1950s Tehran is tested by revolution, betrayal, and decades of separation.", "year": 2024}, {"title": "The Mighty Red", "author": "Louise Erdrich", "blurb": "A young bride in North Dakota's sugar beet country navigates marriage, grief, and the land's slow environmental reckoning.", "year": 2024}, {"title": "The Mountain in the Sea", "author": "Ray Nayler", "blurb": "Scientists studying a possibly sentient octopus species confront what intelligence, consciousness, and rights really mean.", "year": 2022}, {"title": "The Names", "author": "Florence Knapp", "blurb": "A single naming decision for a newborn splits into three parallel lives, each shaped by the name a mother chooses.", "year": 2025}, {"title": "The Other Half", "author": "Charlotte Vassell", "blurb": "A wealthy London art crowd's glittering facade cracks after one of their own is murdered.", "year": 2023}, {"title": "The Overstory", "author": "Richard Powers", "blurb": "Nine strangers' lives are drawn together by trees, in a sweeping argument for seeing the natural world as more than backdrop.", "year": 2018}, {"title": "The Sequel", "author": "Jean Hanff Korelitz", "blurb": "A widow ghostwriting her late husband's unfinished novel discovers the line between fiction and confession is thinner than she thought.", "year": 2024}, {"title": "The Wedding People", "author": "Alison Espach", "blurb": "A woman checks into a seaside hotel intending to end her life, and instead gets pulled into a stranger's wedding weekend.", "year": 2024}, {"title": "The Winners", "author": "Fredrik Backman", "blurb": "The final chapter of the Beartown trilogy follows the hockey town through one last devastating, hopeful season.", "year": 2022}, {"title": "This Great Hemisphere", "author": "Mateo Askaripour", "blurb": "An invisible woman investigates her mentor's murder in a far-future society built on racial and political division.", "year": 2024}, {"title": "This Is Where the Serpent Lives", "author": "Daniyal Mueenuddin", "blurb": "A sweeping family saga moves between Lahore and America, tracing inheritance, ambition, and quiet betrayal.", "year": 2025}, {"title": "This Motherless Land", "author": "Nikki May", "blurb": "A modern retelling of Mansfield Park follows a Nigerian-British girl sent to live with wealthy English relatives after tragedy.", "year": 2024}, {"title": "Three Days in June", "author": "Anne Tyler", "blurb": "On the eve of her daughter's wedding, a woman's ex-husband shows up needing a place to stay, upending a carefully ordered life.", "year": 2024}, {"title": "Tom Lake", "author": "Ann Patchett", "blurb": "A mother tells her daughters the story of the summer she nearly became a famous actress, and the man she loved instead.", "year": 2023}, {"title": "Wellness", "author": "Nathan Hill", "blurb": "A marriage that began with electric promise in 1990s Chicago drifts into wellness culture, social media, and quiet disillusion decades later.", "year": 2023}, {"title": "We Burn Daylight", "author": "Bret Anthony Johnston", "blurb": "Inspired by Waco, two teenagers fall in love on opposite sides of a Texas standoff between a cult and federal agents.", "year": 2024}, {"title": "When the Cranes Fly South", "author": "Lisa Ridz\u00e9n", "blurb": "An elderly Swedish farmer facing the loss of his independence reflects on his marriage, his estranged son, and his beloved dog.", "year": 2025}, {"title": "Wild Dark Shore", "author": "Charlotte McConaghy", "blurb": "A family guarding a remote Antarctic seed vault takes in a shipwrecked stranger who isn't quite what she seems.", "year": 2025}, {"title": "You Are Here", "author": "David Nicholls", "blurb": "Two reluctant walkers on a coast-to-coast hike across England slowly let down their guards against love.", "year": 2024}, {"title": "You Think It, I'll Say It", "author": "Curtis Sittenfeld", "blurb": "A collection of sharp, socially astute short stories skewers modern relationships, parenting, and ambition.", "year": 2018}]}, {"genre": "Mystery, Crime & Thriller", "books": [{"title": "All the Other Mothers Hate Me", "author": "Sarah Harman", "blurb": "A washed-up pop star turned outcast school mom investigates when her son is accused of a classmate's disappearance.", "year": 2024}, {"title": "Beautiful Ugly", "author": "Alice Feeney", "blurb": "A novelist's wife vanishes the night his book hits the bestseller list, and a remote Scottish island holds the answer.", "year": 2025}, {"title": "Beth Is Dead", "author": "Katie Bernet", "blurb": "A small town's tidy version of a young woman's death starts to fall apart under the weight of who actually knew her.", "year": 2025}, {"title": "Broiler", "author": "Eli Cranor", "blurb": "Workers at an Arkansas chicken plant become entangled in a crime that exposes the brutal machinery behind cheap food.", "year": 2023}, {"title": "Crush", "author": "Ada Calhoun", "blurb": "A married woman's reignited obsession with an old flame forces a reckoning with desire, honesty, and the marriage she chose.", "year": 2025}, {"title": "Dead Money", "author": "Jakob Kerr", "blurb": "A Silicon Valley investigator digs into a startup founder's murder and finds the venture capital world's ruthlessness goes all the way down.", "year": 2025}, {"title": "Deadly Animals", "author": "Marie Tierney", "blurb": "A teenage girl obsessed with animal anatomy stumbles onto a serial killer's pattern that the police have missed.", "year": 2024}, {"title": "Death at the White Hart", "author": "S.J. Bennett", "blurb": "A cozy English village murder draws in an unlikely amateur sleuth determined to clear an innocent man's name.", "year": 2024}, {"title": "Dial A for Aunties", "author": "Jesse Q. Sutanto", "blurb": "A wedding photographer accidentally kills her blind date, and her chaotic Chinese-Indonesian aunties help her dispose of the evidence.", "year": 2020}, {"title": "El Dorado Drive", "author": "Megan Abbott", "blurb": "Three sisters in a struggling Michigan suburb get pulled into a glamorous pyramid scheme with deadly consequences.", "year": 2025}, {"title": "Fever Beach", "author": "Carl Hiaasen", "blurb": "A Florida grifter, a militia plot, and a cast of Hiaasen's signature oddballs collide in a satirical crime caper.", "year": 2025}, {"title": "For She Is Wrath", "author": "Emily Varga", "blurb": "A woman seeking revenge for her husband's death uncovers a conspiracy far larger than the man who wronged her.", "year": 2025}, {"title": "Guide Me Home", "author": "Attica Locke", "blurb": "Texas Ranger Darren Mathews investigates a missing Black sorority pledge that local police have written off.", "year": 2024}, {"title": "King of Ashes", "author": "S.A. Cosby", "blurb": "A successful financial advisor returns to his struggling family crematorium business and finds it entangled with violent debts.", "year": 2025}, {"title": "Lake Effect", "author": "Cynthia D'Aprix Sweeney", "blurb": "A lakeside reunion among old friends curdles as old debts and betrayals resurface.", "year": 2025}, {"title": "Lenny Marks Gets Away with Murder", "author": "Kerryn Mayne", "blurb": "A rigidly routine-bound woman's carefully ordered life is upended when a probation officer reopens a crime from her past.", "year": 2024}, {"title": "Mad Mabel", "author": "Sally Hepworth", "blurb": "A small town's beloved eccentric becomes the prime suspect when a body turns up, forcing neighbors to question what they really knew about her.", "year": 2025}, {"title": "Mother-Daughter Murder Night", "author": "Nina Simon", "blurb": "A mother, daughter, and grandmother team up to solve a murder after the younger woman is framed for it.", "year": 2023}, {"title": "Never Flinch", "author": "Stephen King", "blurb": "Holly Gibney faces a killer vowing to murder thirteen innocents to atone for one wrongful conviction.", "year": 2025}, {"title": "Never Saw Me Coming", "author": "Tanya Smith", "blurb": "A real-life con artist's memoir of the elaborate scams and double life that eventually caught up with her.", "year": 2024}, {"title": "No Body, No Crime", "author": "Tess Sharpe", "blurb": "Two women bound by a shared secret pact find themselves protecting each other when the bodies finally surface.", "year": 2023}, {"title": "None of This Is True", "author": "Lisa Jewell", "blurb": "A true-crime podcaster's new subject turns out to be far more dangerous and obsessive than she realizes.", "year": 2023}, {"title": "Nothing Tastes as Good", "author": "Luke Dumas", "blurb": "A teenage girl who died of an eating disorder returns as a ghost to haunt the classmate she's chosen to help, with unsettling motives.", "year": 2024}, {"title": "Pony Confidential", "author": "Christina Lynch", "blurb": "A cantankerous pony narrates his quest to find the girl he loved decades ago, who's now accused of murder.", "year": 2024}, {"title": "Prom Mom", "author": "Laura Lippman", "blurb": "Two people whose teenage scandal made national headlines reconnect as adults, with old shame curdling into something darker.", "year": 2024}, {"title": "Proof", "author": "Jon Cowan", "blurb": "A high-stakes legal thriller follows a case where the evidence isn't nearly as solid as it appears.", "year": 2025}, {"title": "Resurrection Walk", "author": "Michael Connelly", "blurb": "Lawyer Mickey Haller and investigator Harry Bosch team up to overturn the wrongful conviction of a woman accused of killing her husband.", "year": 2023}, {"title": "Sister Snake", "author": "Amanda Lee Koe", "blurb": "Two shapeshifting snake sisters, one living lavishly in California and one bound by tradition in Singapore, reunite after a thousand years apart.", "year": 2024}, {"title": "Statistically Speaking", "author": "Debbie Johnson", "blurb": "A data analyst applies cold probability to her chaotic love life with unexpectedly funny and revealing results.", "year": 2025}, {"title": "The Amalfi Curse", "author": "Sarah Penner", "blurb": "A marine archaeologist chasing a sunken ship's legend along the Amalfi Coast uncovers a centuries-old curse and a modern conspiracy.", "year": 2025}, {"title": "The Art of a Lie", "author": "Laura Shepherd-Robinson", "blurb": "In Georgian London, a con artist's elaborate scheme to swindle a wealthy merchant spirals into murder.", "year": 2023}, {"title": "The Calamity Club", "author": "Kathryn Stockett", "blurb": "A group of women with nothing in common but bad luck band together to take down the man who wronged them all.", "year": 2025}, {"title": "The Castaways", "author": "Lucy Clarke", "blurb": "Two sisters' dream vacation ends in a shipwreck, stranding them on a remote island where survival isn't the only danger.", "year": 2024}, {"title": "The Crazies", "author": "Benjamin Lebert", "blurb": "A psychological thriller of escalating obsession and unraveling sanity.", "year": 2024}, {"title": "The Dark Maestro", "author": "Brendan Slocumb", "blurb": "A cello prodigy turned mob enforcer is pulled back to music when a family debt forces a deadly reckoning.", "year": 2024}, {"title": "The Future Saints", "author": "Ashley Winstead", "blurb": "A woman with the power to glimpse her own death races to outrun fate before her premonitions come true.", "year": 2025}, {"title": "The Keeper", "author": "Tana French", "blurb": "A retired detective is pulled back into investigating his own town's secrets when an old case resurfaces.", "year": 2025}, {"title": "The Last One at the Wedding", "author": "Jason Rekulak", "blurb": "A father investigating his future son-in-law's mysterious family discovers the wedding weekend is hiding something sinister.", "year": 2024}, {"title": "The Lost Story", "author": "Meg Shaffer", "blurb": "Two childhood friends who vanished into a fantastical world fifteen years ago must return to finish what they started.", "year": 2024}, {"title": "The Night We Lost Him", "author": "Laura Dave", "blurb": "Estranged siblings reunite after their father's death to investigate whether it was really an accident.", "year": 2024}, {"title": "The Oligarch's Daughter", "author": "Joseph Finder", "blurb": "A man hiding in small-town America under a false identity is hunted by the Russian oligarch father of the woman he married and left.", "year": 2024}, {"title": "The Other Side of Night", "author": "Adam Hamdy", "blurb": "A father's quest to prove his son's innocence in a fatal car crash unravels a much larger conspiracy.", "year": 2024}, {"title": "The Resurrectionist", "author": "A. Rae Dunlap", "blurb": "In 1830s Edinburgh, a medical student's grave-robbing side job pulls him into the orbit of real-life killers Burke and Hare.", "year": 2025}, {"title": "The River Runs South", "author": "Audrey Ingram", "blurb": "A woman returning to her Southern hometown is forced to confront a decades-old family secret tied to the river that runs through it.", "year": 2025}, {"title": "The Three Lives of Cate Kay", "author": "Kate Fagan", "blurb": "A reclusive bestselling author's hidden past and three different identities finally collide with the truth.", "year": 2024}, {"title": "The White Octopus Hotel", "author": "Alexandra Bell", "blurb": "A glamorous hotel's guests each carry secrets that surface over one fateful stay.", "year": 2025}, {"title": "Trouble Island", "author": "Sharon Short", "blurb": "A storm strands a group of wealthy guests on a private island where someone among them isn't who they claim to be.", "year": 2025}, {"title": "We Solve Murders", "author": "Richard Osman", "blurb": "A globe-trotting bodyguard, her retired-detective father-in-law, and a runaway witness team up against assassins and a billion-dollar conspiracy.", "year": 2024}, {"title": "Witchcraft for Wayward Girls", "author": "Grady Hendrix", "blurb": "Pregnant teenagers exiled to a 1970s maternity home discover real witchcraft and the power to fight back against the system controlling them.", "year": 2024}, {"title": "You Didn't Hear This From Me", "author": "Kelsey McKinney", "blurb": "A sharp, funny cultural dive into why gossip exists, who it serves, and why we can't stop doing it.", "year": 2024}, {"title": "You All Grow Up and Leave Me", "author": "Piper Weiss", "blurb": "A memoir investigating the author's own teenage swim coach, later revealed as a predator, and the warning signs she missed.", "year": 2024}]}, {"genre": "Thrillers & Action (Jack Carr / Espionage)", "books": [{"title": "In the Blood", "author": "Jack Carr", "blurb": "James Reece is drawn back into the field to track a terror cell, in Carr's signature high-intensity special-ops style.", "year": 2024}, {"title": "Savage Son", "author": "Jack Carr", "blurb": "Former SEAL James Reece is hunted in the Montana wilderness by a Russian oligarch's private army.", "year": 2020}, {"title": "The Devil's Hand", "author": "Jack Carr", "blurb": "James Reece races to stop a bioweapon attack engineered to look like it came from a rival nation.", "year": 2023}, {"title": "Dark Side of the Sun", "author": "Jamie Mayfield", "blurb": "A fast-moving thriller of covert operations and high-stakes deception.", "year": 2024}, {"title": "Strata", "author": "Terry Pratchett", "blurb": "Long before Discworld, Pratchett's early sci-fi follows a planet-builder who discovers her flat, disc-shaped creation might be all too real.", "year": 1981}]}, {"genre": "History, Biography & Politics", "books": [{"title": "A Gentleman and a Thief", "author": "Dean Jobb", "blurb": "The true story of Arthur Barry, the Jazz Age cat burglar who charmed and robbed America's wealthiest families.", "year": 2024}, {"title": "A Marriage at Sea", "author": "Sophie Elmhirst", "blurb": "A British couple's round-the-world sailing dream turns into a 117-day survival ordeal after their boat sinks.", "year": 2024}, {"title": "Abundance", "author": "Ezra Klein", "blurb": "Klein argues American liberalism must shift from blocking harm to actively building, in order to solve its biggest crises.", "year": 2025}, {"title": "Afterlife of Malcolm X", "author": "Mark Whitaker", "blurb": "Traces how Malcolm X's legacy was contested, reshaped, and reclaimed by movements and culture in the decades after his assassination.", "year": 2025}, {"title": "American Men", "author": "Jordan Ritter Conn", "blurb": "A reported portrait of contemporary American masculinity through the lives of ordinary men across the country.", "year": 2025}, {"title": "Among the Bros", "author": "Max Marshall", "blurb": "A South Carolina fraternity's cocaine-smuggling ring spirals into murder, exposing the rot beneath a quintessential Southern campus.", "year": 2023}, {"title": "Baldwin: A Love Story", "author": "Nicholas Boggs", "blurb": "A biography centering James Baldwin's romantic relationships and how they shaped his writing and politics.", "year": 2024}, {"title": "Bread of Angels", "author": "Patti Smith", "blurb": "Smith's memoir traces her artistic and spiritual lineage through family, faith, and a life devoted to creative work.", "year": 2025}, {"title": "By Hands Now Known", "author": "Margaret A. Burnham", "blurb": "A legal scholar excavates the largely unprosecuted racial violence of the Jim Crow South and its lasting legal legacy.", "year": 2022}, {"title": "Cue the Sun", "author": "Emily Nussbaum", "blurb": "A cultural history of reality TV, tracing its roots from early social experiments to its takeover of American media.", "year": 2024}, {"title": "Elon Musk", "author": "Walter Isaacson", "blurb": "A deeply reported biography following Musk across Tesla, SpaceX, Twitter, and the chaos that follows him everywhere.", "year": 2023}, {"title": "Enchantress of Numbers", "author": "Jennifer Chiaverini", "blurb": "A novel of Ada Lovelace's life as Lord Byron's daughter and the visionary mathematician behind the first computer program.", "year": 2017}, {"title": "Fort Bragg Cartel", "author": "Seth Harp", "blurb": "An investigation into a string of mysterious deaths among Fort Bragg special-operations soldiers tied to drugs and a cover-up.", "year": 2024}, {"title": "Harlem Rhapsody", "author": "Victoria Christopher Murray", "blurb": "A novel of Jessie Redmon Fauset, the editor who discovered and shaped the Harlem Renaissance's defining writers.", "year": 2025}, {"title": "How to Rule the World (An Education)", "author": "Theo Baker", "blurb": "A campus-insider account of elite university politics, power, and the students learning to wield both.", "year": 2024}, {"title": "Isaac Fitzgerald: American Rambler", "author": "Isaac Fitzgerald", "blurb": "A memoir-in-essays following the Johnny Appleseed Trail as a lens on American identity and restlessness.", "year": 2025}, {"title": "JFK: Public, Private, Secret", "author": "J. Randy Taraborrelli", "blurb": "A sweeping biography of John F. Kennedy drawing on personal letters and lesser-known family history.", "year": 2024}, {"title": "John Lewis: A Life", "author": "David Greenberg", "blurb": "A comprehensive biography of the civil rights icon and congressman, from Selma's Edmund Pettus Bridge to the halls of power.", "year": 2025}, {"title": "King of Kings", "author": "Scott Anderson", "blurb": "A history of the CIA-backed Shah of Iran's fall and the revolution that reshaped the modern Middle East.", "year": 2024}, {"title": "London Falling", "author": "Patrick Radden Keefe", "blurb": "Keefe's investigative reporting style applied to a sprawling case of British power, money, and concealment.", "year": 2025}, {"title": "Man's Search for Meaning", "author": "Viktor E. Frankl", "blurb": "A psychiatrist and Holocaust survivor's account of finding purpose amid the horror of the concentration camps.", "year": 1946}, {"title": "Mark Twain", "author": "Ron Chernow", "blurb": "A definitive biography of America's great humorist, tracing his rise from riverboat pilot to literary icon and public conscience.", "year": 2025}, {"title": "Memorial Days", "author": "Geraldine Brooks", "blurb": "A memoir of sudden widowhood and the long, disorienting work of grief.", "year": 2025}, {"title": "Nexus", "author": "Yuval Noah Harari", "blurb": "Harari traces the history of information networks from ancient myth to AI, and what happens when machines start writing the story.", "year": 2024}, {"title": "On Air", "author": "Steve Oney", "blurb": "A history of NPR's rise from scrappy upstart to American institution, and the personalities who built it.", "year": 2025}, {"title": "Power Metal", "author": "Vince Beiser", "blurb": "An investigation into the global mining industry behind the metals powering phones, EVs, and the green energy transition.", "year": 2024}, {"title": "Rehab: An American Scandal", "author": "Shoshana Walter", "blurb": "An investigation into for-profit addiction treatment programs that exploit the very people they claim to save.", "year": 2025}, {"title": "Revenge of the Tipping Point", "author": "Malcolm Gladwell", "blurb": "Gladwell revisits his famous theory of social epidemics, examining how they can be deliberately engineered for harm.", "year": 2024}, {"title": "Scott Shane: Flee North", "author": "Scott Shane", "blurb": "The true story of a daring Underground Railroad rescue and the man who orchestrated it.", "year": 2025}, {"title": "The Boys of Riverside", "author": "Thomas Fuller", "blurb": "The true story of a deaf high school football team's improbable championship run.", "year": 2025}, {"title": "The Doomsday Machine", "author": "Daniel Ellsberg", "blurb": "A Pentagon insider's chilling account of America's nuclear war planning and the chance the world has avoided annihilation by luck.", "year": 2017}, {"title": "The Escape Artist", "author": "Jonathan Freedland", "blurb": "The true story of Rudolf Vrba, one of the only people to ever escape Auschwitz and warn the world.", "year": 2022}, {"title": "The Extraordinary Life of an Ordinary Man", "author": "Paul Newman", "blurb": "Newman's posthumously published memoir, candid about his insecurities, marriages, and the fame he never fully trusted.", "year": 2022}, {"title": "The Family Dynamic", "author": "Susan Dominus", "blurb": "An investigation into why some siblings within the same family achieve wildly different levels of success.", "year": 2024}, {"title": "The Icon and the Idealist", "author": "Stephanie Gorton", "blurb": "The rivalry between Margaret Sanger and Mary Ware Dennett, two pioneers of the American birth control movement.", "year": 2024}, {"title": "The JFK Conspiracy", "author": "Brad Meltzer", "blurb": "An earlier, lesser-known plot to assassinate JFK in Chicago weeks before Dallas, and the agents who stopped it.", "year": 2024}, {"title": "The Last Kilo", "author": "T.J. English", "blurb": "The true story of the Cali Cartel's final, most elusive boss and the decades-long manhunt to bring him down.", "year": 2024}, {"title": "The Man Who Made the Movies", "author": "Vanda Krefft", "blurb": "A biography of William Fox, the immigrant mogul who built and lost a Hollywood empire.", "year": 2017}, {"title": "The Optimist", "author": "Keach Hagey", "blurb": "A biography of Sam Altman tracing his rise through Silicon Valley to the center of the AI revolution.", "year": 2025}, {"title": "The Small and the Mighty", "author": "Sharon McMahon", "blurb": "Profiles twelve overlooked Americans whose quiet courage helped advance civil rights and democracy.", "year": 2024}, {"title": "The Traitor's Circle", "author": "Jonathan Freedland", "blurb": "A historical account of betrayal and resistance within a movement under siege.", "year": 2025}, {"title": "The Typewriter and the Guillotine", "author": "Adam Lewis Schroeder", "blurb": "An American journalist's pursuit of a German serial killer through the streets of Belle \u00c9poque Paris.", "year": 2024}, {"title": "The Underworld", "author": "Susan Casey", "blurb": "An exploration of the deep ocean's last unmapped frontier and the scientists racing to understand it.", "year": 2023}, {"title": "They Called Us Exceptional", "author": "Prachi Gupta", "blurb": "A memoir examining the pressures and myths of the model immigrant family, and the cost of appearing perfect.", "year": 2025}, {"title": "Vanishing Treasures", "author": "Katherine Rundell", "blurb": "A naturalist's love letter to endangered animals, blending science with wonder and urgency.", "year": 2025}, {"title": "Visual Thinking", "author": "Temple Grandin", "blurb": "Grandin argues that visual and pattern thinkers are essential to innovation, and that schools and workplaces undervalue them.", "year": 2022}, {"title": "Waste Wars", "author": "Alexander Clapp", "blurb": "An investigation into the global trade in trash, following garbage from wealthy nations to the countries left to deal with it.", "year": 2025}, {"title": "When It All Burns", "author": "Jordan Thomas", "blurb": "A wildland firefighter's account of fighting California's mega-fires and what they reveal about a changing climate.", "year": 2024}, {"title": "The Beast in the Clouds", "author": "Nathalia Holt", "blurb": "The true story of Theodore Roosevelt's sons hunting for a legendary giant panda in 1920s China.", "year": 2024}]}, {"genre": "Science, Health & Ideas", "books": [{"title": "Adult Braces", "author": "Lindy West", "blurb": "A collection of sharp, funny essays on bodies, midlife, and the absurdities of growing up later than expected.", "year": 2024}, {"title": "Be Ready When the Luck Happens", "author": "Ina Garten", "blurb": "Garten's memoir traces her path from a CIA budget analyst to beloved cooking icon.", "year": 2025}, {"title": "Class: A Memoir of Motherhood", "author": "Stephanie Land", "blurb": "A continuation of Land's Maid memoir, examining the precarious climb out of poverty while raising kids.", "year": 2025}, {"title": "Dopamine Kids", "author": "Michaeleen Doucleff", "blurb": "An investigation into childhood motivation and discipline, drawing on cross-cultural parenting practices.", "year": 2025}, {"title": "Famesick", "author": "Lena Dunham", "blurb": "Dunham's essay collection turns a candid, self-aware eye on fame, the body, and the cost of being known.", "year": 2024}, {"title": "Leslie F*cking Jones", "author": "Leslie Jones", "blurb": "Jones's memoir traces her rocky road from struggling comedian to SNL star, told with her signature unfiltered voice.", "year": 2023}, {"title": "Look Alive Out There", "author": "Sloane Crosley", "blurb": "A collection of personal essays mining everyday absurdity for sharp comic insight.", "year": 2018}, {"title": "No Time to Spare", "author": "Ursula K. Le Guin", "blurb": "Essays from Le Guin's blog in her final years, ranging from cats to aging to the craft of writing.", "year": 2017}, {"title": "Other Side of Change", "author": "Maya Shankar", "blurb": "A cognitive scientist explores how people successfully navigate major life disruptions and reinvent themselves.", "year": 2025}, {"title": "Punch Me Up to the Gods", "author": "Brian Broome", "blurb": "A memoir of Black queer boyhood in Ohio, examining masculinity, shame, and the search for belonging.", "year": 2021}, {"title": "The Extraordinary Life of an Ordinary Man", "author": "Paul Newman", "blurb": "Newman's posthumously published memoir, candid about his insecurities, marriages, and the fame he never fully trusted.", "year": 2022}, {"title": "The History of Money", "author": "David McWilliams", "blurb": "An accessible economic history tracing money from barter to bitcoin and what it reveals about human behavior.", "year": 2024}, {"title": "The Wreckage of My Presence", "author": "Casey Wilson", "blurb": "A comedic essay collection on grief, motherhood, and the messy work of showing up as yourself.", "year": 2023}, {"title": "This Is Why You Dream", "author": "Rahul Jandial, MD, PhD", "blurb": "A neuroscientist explains what dreams reveal about memory, creativity, and the sleeping brain's hidden work.", "year": 2024}, {"title": "This Story Might Save Your Life", "author": "Tiffany Crum", "blurb": "A memoir of survival and resilience through hardship and self-discovery.", "year": 2025}, {"title": "Under the Influence", "author": "Jill Gutowitz", "blurb": "Essays on internet culture, fame, and the strange ways online life shapes identity and desire.", "year": 2024}]}, {"genre": "Young Adult & Family", "books": [{"title": "Cherry Baby", "author": "Rainbow Rowell", "blurb": "A coming-of-age story exploring first love and identity with Rowell's signature warmth.", "year": 2025}, {"title": "Heir (A Good Morning America Book Club Pick)", "author": "Sabaa Tahir", "blurb": "A fantasy adventure following a reluctant heir thrust into a battle for the throne and her own destiny.", "year": 2025}, {"title": "Homeschooled", "author": "Stefan Merrill Block", "blurb": "A novel following an unconventional homeschool upbringing and the family bonds it both strains and strengthens.", "year": 2024}, {"title": "Into the Uncut Grass", "author": "Trevor Noah", "blurb": "A young boy and his teddy bear journey through a fantastical world to mend a quarrel between his parents.", "year": 2022}, {"title": "Lost Lambs", "author": "Madeline Cash", "blurb": "Linked stories following teenage girls navigating chaos, longing, and dark humor at the edges of adulthood.", "year": 2024}, {"title": "The Door of No Return", "author": "Kwame Alexander", "blurb": "A young boy in 1860s Ghana sees his life upended by the transatlantic slave trade, in verse.", "year": 2023}, {"title": "The Fountain", "author": "Casey Scieszka", "blurb": "An illustrated coming-of-age story blending memoir and graphic art.", "year": 2025}, {"title": "The Girls Who Grew Big", "author": "Leila Mottley", "blurb": "Teenage mothers on the Florida coast form a fierce found family while navigating a world quick to judge them.", "year": 2024}, {"title": "The Love Elixir of Augusta Stern", "author": "Lynda Cohen Loigman", "blurb": "A retired pharmacist in 1980s Florida revisits the family secrets and old flame she left behind in 1920s Brooklyn.", "year": 2024}, {"title": "The Lost Prayers of Ricky Grave", "author": "A.S. King", "blurb": "A surreal coming-of-age story blending grief, faith, and the strangeness of adolescence.", "year": 2024}, {"title": "The Magician of Tiger Castle", "author": "Louis Sachar", "blurb": "A royal court magician with fading powers must pull off one impossible illusion to save a kingdom.", "year": 2025}, {"title": "Yesteryear", "author": "Caro Claire Burke", "blurb": "A nostalgic coming-of-age story set against a vividly remembered American childhood.", "year": 2025}]}, {"genre": "Science Fiction", "books": [{"title": "Artemis", "author": "Andy Weir", "blurb": "A smuggler on humanity's first lunar city stumbles into a conspiracy that threatens the whole settlement.", "year": 2017}, {"title": "Project Hail Mary", "author": "Andy Weir", "blurb": "A lone astronaut wakes with no memory on a desperate solo mission that might be Earth's last chance against extinction.", "year": 2021}, {"title": "A Dance with Dragons", "author": "George R.R. Martin", "blurb": "The fifth Song of Ice and Fire novel scatters its surviving claimants to the Iron Throne across a fracturing Westeros and beyond.", "year": 2011}, {"title": "Iron Flame", "author": "Rebecca Yarros", "blurb": "Violet Sorrengail's second year at the deadly dragon-rider war college brings betrayal, brutal trials, and a war closing in.", "year": 2023}, {"title": "The Golden Gate", "author": "Amy Chua", "blurb": "A 1944 San Francisco murder investigation unearths a powerful family's buried secrets across generations.", "year": 2023}, {"title": "The Long Earth", "author": "Terry Pratchett & Stephen Baxter", "blurb": "When humanity discovers it can step sideways into infinite parallel Earths, a journeyer sets out to map how far the worlds go.", "year": 2012}, {"title": "Simultaneous", "author": "Eric Heisserer", "blurb": "A speculative thriller exploring parallel timelines and the choices that fracture them.", "year": 2025}, {"title": "Sunderworld, Vol. I: The Extraordinary Disappointments", "author": "Ransom Riggs", "blurb": "A teenager's father vanishes into a hidden underworld beneath Los Angeles, sending him on a surreal rescue mission.", "year": 2024}, {"title": "Wind and Truth", "author": "Brandon Sanderson", "blurb": "The fifth Stormlight Archive novel pushes Roshar's heroes toward an apocalyptic final reckoning with Odium.", "year": 2024}, {"title": "Wheel of Time (Books 1-14)", "author": "Robert Jordan & Brandon Sanderson", "blurb": "An epic fourteen-volume saga follows the Dragon Reborn through prophecy, war, and the cyclical battle between the Light and the Shadow.", "year": null, "series": {"count": 14, "years": "1990\u20132013"}}, {"title": "Dune Saga (full series + extras)", "author": "Frank Herbert, Brian Herbert & Kevin J. Anderson", "blurb": "The complete Dune chronicles, from Paul Atreides' rise on the desert planet Arrakis through millennia of empire, prophecy, and the Bene Gesserit's long game.", "year": null, "series": {"count": 13, "years": "1965\u20132016"}}]}, {"genre": "Discworld & Terry Pratchett", "books": [{"title": "The Discworld Series (Books 1-39, plus companions)", "author": "Terry Pratchett", "blurb": "The complete satirical fantasy saga following witches, wizards, the City Watch, and Death across a flat world balanced on four elephants, alongside companion guides, cookbooks, and graphic novel adaptations.", "year": null, "series": {"count": 39, "years": "1983\u20132015"}}, {"title": "Good Omens", "author": "Terry Pratchett & Neil Gaiman", "blurb": "An angel and a demon team up to stop the apocalypse after accidentally losing track of the Antichrist.", "year": 1990}, {"title": "Nation", "author": "Terry Pratchett", "blurb": "Two teenagers from opposite ends of the world rebuild a society after a tsunami destroys everything they knew.", "year": 2008}, {"title": "The Carpet People", "author": "Terry Pratchett", "blurb": "Pratchett's first novel imagines an entire civilization of tiny people living within the threads of a carpet.", "year": 1971}]}, {"genre": "Harry Potter", "books": [{"title": "Harry Potter (Books 1-7, plus audiobooks)", "author": "J.K. Rowling", "blurb": "The complete saga of the boy wizard's seven years at Hogwarts, his fight against Voldemort, and the friendships that carry him through it.", "year": null, "series": {"count": 7, "years": "1997\u20132007"}}]}]}
+</script>
+<script>
+(function() {
+  const data = JSON.parse(document.getElementById('book-data').textContent);
+  const shelvesEl = document.getElementById('shelves');
+  const indexNav = document.getElementById('index-nav');
+  const totalCountEl = document.getElementById('total-count');
+
+  function slugify(s) {
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  let totalBooks = 0;
+  data.shelves.forEach(s => totalBooks += s.books.length);
+  totalCountEl.textContent = totalBooks + ' entries \u00b7 ' + data.shelves.length + ' shelves';
+
+  data.shelves.forEach(shelf => {
+    const id = slugify(shelf.genre);
+
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = shelf.genre;
+    indexNav.appendChild(a);
+
+    const section = document.createElement('section');
+    section.className = 'shelf';
+    section.id = id;
+
+    const labelWrap = document.createElement('div');
+    labelWrap.className = 'shelf-label';
+    const tab = document.createElement('span');
+    tab.className = 'tab';
+    tab.textContent = shelf.genre;
+    const tally = document.createElement('span');
+    tally.className = 'tally';
+    tally.textContent = shelf.books.length + (shelf.books.length === 1 ? ' entry' : ' entries');
+    labelWrap.appendChild(tab);
+    labelWrap.appendChild(tally);
+    section.appendChild(labelWrap);
+
+    const rule = document.createElement('div');
+    rule.className = 'shelf-rule';
+    section.appendChild(rule);
+    const ruleThin = document.createElement('div');
+    ruleThin.className = 'shelf-rule-thin';
+    section.appendChild(ruleThin);
+
+    const entries = document.createElement('div');
+    entries.className = 'entries';
+
+    shelf.books.forEach((book, idx) => {
+      const entry = document.createElement('div');
+      entry.className = 'entry';
+
+      const num = document.createElement('div');
+      num.className = 'entry-num';
+      num.textContent = String(idx + 1).padStart(2, '0');
+      entry.appendChild(num);
+
+      const main = document.createElement('div');
+      main.className = 'entry-main';
+
+      const headline = document.createElement('div');
+      headline.className = 'entry-headline';
+
+      const title = document.createElement('span');
+      title.className = 'entry-title';
+      title.textContent = book.title;
+      headline.appendChild(title);
+
+      if (book.series) {
+        const tag = document.createElement('span');
+        tag.className = 'entry-series-tag';
+        tag.textContent = book.series.count + '-book series';
+        headline.appendChild(tag);
+      }
+
+      main.appendChild(headline);
+
+      const meta = document.createElement('div');
+      meta.className = 'entry-meta';
+      const authorSpan = document.createElement('span');
+      authorSpan.textContent = book.author;
+      meta.appendChild(authorSpan);
+
+      const sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.textContent = '\u2014';
+      meta.appendChild(sep);
+
+      const yearSpan = document.createElement('span');
+      yearSpan.className = 'entry-year';
+      if (book.series) {
+        yearSpan.textContent = book.series.years;
+      } else if (book.year) {
+        yearSpan.textContent = book.year;
+      } else {
+        yearSpan.textContent = 'year unknown';
+      }
+      meta.appendChild(yearSpan);
+
+      main.appendChild(meta);
+
+      const blurb = document.createElement('p');
+      blurb.className = 'entry-blurb';
+      blurb.textContent = book.blurb;
+      main.appendChild(blurb);
+
+      entry.appendChild(main);
+      entries.appendChild(entry);
+    });
+
+    section.appendChild(entries);
+    shelvesEl.appendChild(section);
+  });
+
+  const topLink = document.getElementById('topLink');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) topLink.classList.add('visible');
+    else topLink.classList.remove('visible');
+  });
+})();
+</script>
+</body>
+</html>
